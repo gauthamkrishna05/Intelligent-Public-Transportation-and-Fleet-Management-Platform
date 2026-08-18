@@ -1,0 +1,973 @@
+/* ==========================================================================
+   Intelligent Public Transportation and Fleet Management Platform
+   Main Stylesheet - Custom CSS (No External Frameworks)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables & Palette Setup
+   -------------------------------------------------------------------------- */
+:root {
+    --primary-blue: #1d4ed8;         /* Deep Transit Blue */
+    --primary-light: #eff6ff;        /* Ice Blue background */
+    --primary-hover: #1e40af;
+    
+    --navy-dark: #0f172a;            /* Dark Navy Dashboard Header/Footer */
+    --navy-card: #1e293b;            /* Dark Navy Card Alternate */
+    
+    --accent-green: #10b981;         /* Status Active Green */
+    --accent-yellow: #f59e0b;        /* Status Maintenance Amber */
+    --accent-red: #ef4444;           /* Status Delayed Red */
+    --accent-teal: #14b8a6;          /* Status Completed Teal */
+    
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
+    --shadow-hover: 0 20px 25px -5px rgba(29, 78, 216, 0.15);
+    
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Styles
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+ul {
+    list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base Layout & Utilities
+   -------------------------------------------------------------------------- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.section-header {
+    margin-bottom: 3.5rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 1.5rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background-color: var(--primary-light);
+    color: var(--primary-blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Grid System */
+.grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.875rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Card Base */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(29, 78, 216, 0.3);
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-active {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #065f46;
+}
+
+.badge-maintenance {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #92400e;
+}
+
+.badge-delayed {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #991b1b;
+}
+
+.badge-completed {
+    background-color: rgba(20, 184, 166, 0.15);
+    color: #115e59;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation Bar
+   -------------------------------------------------------------------------- */
+.navbar-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 75px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--primary-blue);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-blue);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background-color: var(--primary-blue);
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.hamburger {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--navy-dark);
+    position: relative;
+    transition: var(--transition);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 3px;
+    background-color: var(--navy-dark);
+    transition: var(--transition);
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+.nav-toggle.active .hamburger { background-color: transparent; }
+.nav-toggle.active .hamburger::before { top: 0; transform: rotate(45deg); }
+.nav-toggle.active .hamburger::after { top: 0; transform: rotate(-45deg); }
+
+/* --------------------------------------------------------------------------
+   5. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+    padding: 5rem 0 6rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    color: #94a3b8;
+    margin-bottom: 2.25rem;
+    max-width: 540px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.hero-section .btn-outline {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.hero-section .btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Visual Dashboard Graphic */
+.dashboard-graphic {
+    background: #090d16;
+    border-radius: var(--radius-lg);
+    border: 1px solid #334155;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.graphic-header {
+    background: #1e293b;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.graphic-title {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-left: 0.5rem;
+    font-weight: 600;
+}
+
+.graphic-body {
+    padding: 1.75rem;
+}
+
+.bus-badge-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #1e293b;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+    border: 1px solid #334155;
+}
+
+.bus-svg { width: 32px; height: 32px; color: var(--primary-blue); }
+
+.text-green { color: var(--accent-green); }
+
+.graphic-stats-mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.mini-stat {
+    background: #1e293b;
+    padding: 0.85rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+.mini-stat span { display: block; font-size: 0.75rem; color: #94a3b8; }
+.mini-stat strong { font-size: 1.2rem; color: #ffffff; }
+
+.route-line-graphic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1e293b;
+    padding: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+.node {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: #334155;
+    color: #94a3b8;
+}
+
+.node.active { background: var(--primary-blue); color: #ffffff; }
+.line { flex-grow: 1; height: 2px; background: #334155; margin: 0 0.5rem; }
+.line.active { background: var(--primary-blue); }
+
+/* --------------------------------------------------------------------------
+   6. Statistics Section
+   -------------------------------------------------------------------------- */
+.stats-section {
+    padding: 4rem 0;
+    margin-top: -3rem;
+    position: relative;
+    z-index: 10;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.stat-icon svg { width: 28px; height: 28px; }
+
+.stat-icon.blue { background: rgba(29, 78, 216, 0.1); color: var(--primary-blue); }
+.stat-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.stat-icon.teal { background: rgba(20, 184, 166, 0.1); color: var(--accent-teal); }
+.stat-icon.navy { background: rgba(15, 23, 42, 0.1); color: var(--navy-dark); }
+
+.stat-counter-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+    line-height: 1;
+}
+
+.plus {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-left: 2px;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Fleet & Feature Cards
+   -------------------------------------------------------------------------- */
+.fleet-section {
+    padding: 6rem 0;
+    background-color: var(--bg-body);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.feature-icon svg { width: 26px; height: 26px; }
+
+.feature-icon.blue { background: var(--primary-light); color: var(--primary-blue); }
+.feature-icon.green { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); }
+.feature-icon.teal { background: rgba(20, 184, 166, 0.1); color: var(--accent-teal); }
+.feature-icon.navy { background: rgba(15, 23, 42, 0.1); color: var(--navy-dark); }
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--navy-dark);
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Route Management Section Table
+   -------------------------------------------------------------------------- */
+.routes-section {
+    padding: 6rem 0;
+    background-color: #ffffff;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    padding: 0;
+}
+
+.routes-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.routes-table th {
+    background-color: var(--bg-body);
+    padding: 1.25rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.routes-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+.routes-table tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+/* --------------------------------------------------------------------------
+   9. Live Fleet Monitoring Section
+   -------------------------------------------------------------------------- */
+.live-status-section {
+    padding: 6rem 0;
+    background-color: var(--bg-body);
+}
+
+.refresh-btn {
+    margin-top: 1rem;
+}
+
+.spin-icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.5s ease;
+}
+
+.fleet-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.fleet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+}
+
+.vehicle-id {
+    font-weight: 700;
+    color: var(--navy-dark);
+    font-size: 1.1rem;
+}
+
+.fleet-details p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.fleet-details strong {
+    color: var(--navy-dark);
+}
+
+.fleet-select-btn {
+    margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Capabilities & Workflow
+   -------------------------------------------------------------------------- */
+.services-section {
+    padding: 6rem 0;
+    background-color: #ffffff;
+}
+
+.capability-card {
+    text-align: left;
+}
+
+.cap-icon {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.capability-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--navy-dark);
+}
+
+.capability-card p {
+    font-size: 0.925rem;
+    color: var(--text-muted);
+}
+
+/* Workflow Timeline */
+.workflow-section {
+    padding: 6rem 0;
+    background-color: var(--bg-body);
+}
+
+.workflow-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+}
+
+.timeline-step {
+    background: #ffffff;
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.timeline-step:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+}
+
+.timeline-step h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--navy-dark);
+}
+
+.timeline-step p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. About & Contact
+   -------------------------------------------------------------------------- */
+.about-section {
+    padding: 6rem 0;
+    background-color: #ffffff;
+}
+
+.about-card {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 3.5rem;
+}
+
+.about-content h2 {
+    font-size: 2.25rem;
+    color: var(--navy-dark);
+    margin-bottom: 1.25rem;
+}
+
+.about-content p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+}
+
+.contact-section {
+    padding: 6rem 0;
+    background-color: var(--bg-body);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+}
+
+.contact-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.info-icon {
+    font-size: 1.75rem;
+    background: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.info-row h4 {
+    font-size: 1.1rem;
+    color: var(--navy-dark);
+}
+
+.info-row p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.contact-form h3 {
+    font-size: 1.5rem;
+    color: var(--navy-dark);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy-dark);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+    background-color: var(--navy-dark);
+    color: #94a3b8;
+    padding-top: 4rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+}
+
+.logo.text-white {
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.footer-brand p {
+    font-size: 0.925rem;
+    max-width: 320px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer-links a {
+    color: #94a3b8;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: var(--transition);
+}
+
+.social-icons a:hover {
+    background: var(--primary-blue);
+}
+
+.social-icons svg {
+    width: 20px;
+    height: 20px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding: 1.5rem 0;
+    font-size: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: 0 auto 2.25rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    
+    .nav-menu {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem 2rem;
+        display: none;
+        box-shadow: var(--shadow-md);
+    }
+
+    .nav-menu.active { display: block; }
+    .nav-list { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    
+    .hero-title { font-size: 2.15rem; }
+    .footer-content { grid-template-columns: 1fr; }
+}
